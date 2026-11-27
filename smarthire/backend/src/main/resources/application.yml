@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: smarthire-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smarthire?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+    max-bytes: 5242880
+  mail:
+    from: ${MAIL_FROM:}
+  otp:
+    expiry-minutes: 10
+    max-attempts: 5
+    resend-cooldown-seconds: 60
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    verify-service-sid: ${TWILIO_VERIFY_SERVICE_SID:}
+  jobs:
+    adzuna-app-id: ${ADZUNA_APP_ID:}
+    adzuna-app-key: ${ADZUNA_APP_KEY:}
+    adzuna-country: ${ADZUNA_COUNTRY:in}
+    allow-sample-fallback: ${JOBS_ALLOW_SAMPLE:true}
+    results-limit: 20
+
+logging:
+  level:
+    root: INFO
+    com.smarthire: INFO
